@@ -195,7 +195,6 @@ end );
 
 #############################################################################
 InstallGlobalFunction( IrreducibleGroupsByCatalogue, function(n,p,size)
-    local k, cl;
 
     # we don't want to see the trivial case here
     if n = 1 then return false; fi;
@@ -203,12 +202,6 @@ InstallGlobalFunction( IrreducibleGroupsByCatalogue, function(n,p,size)
     # return list from irredsol
     return AllIrreducibleSolvableMatrixGroups( Degree, [n], Field, [GF(p)],
            Order, DivisorsInt(size) );
-
-    # get irreducible groups - old version based on primitive groups
-    k  := NumberIrreducibleSolvableGroups( n, p );
-    cl := List( [1..k], x -> IrreducibleSolvableGroupMS( n, p, x ) );
-    cl := Filtered( cl, x -> IsInt( size / Size(x) ) );
-    return cl;
 end );
 
 #############################################################################
@@ -253,7 +246,6 @@ end );
 InstallGlobalFunction( IrreducibleGroups, function( n, p, size )
     if n = 1 then
         return IrreducibleGroupsByAbelian(n,p,size);
-    #elif p^n < 256 and PRIM_AVAILABLE then
     elif IsAvailableIrreducibleSolvableGroupData(n,p) then
         return IrreducibleGroupsByCatalogue(n,p,size);
     elif SmallGroupsAvailable(size) then
