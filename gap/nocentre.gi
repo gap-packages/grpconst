@@ -149,9 +149,9 @@ BindGlobal( "ExtensionsByGroupNoCentre", function( N, H )
     Info( InfoGrpCon, 2, " start to loop over ", Length(pairs), " pairs ");
     res := [];
     for pair in pairs do
-        Info( InfoGrpCon, 3, "  start factors of id ", IdGroup(U),"");
         U := Image( pair );
         L := Kernel( pair );
+        Info( InfoGrpCon, 3, "  start factors of id ", IdGroup(U) );
 
         # operating groups
         Info( InfoGrpCon, 3, "  computing normalizer ");
