@@ -1,9 +1,17 @@
 This file describes changes in the grpconst package.
 
-## Unreleased
+## 2.7.1 (2026-12-11)
 
   - Fix syntax warnings when loading with primgrp 5.0.0, which removed
     functions that unreachable code in grpconst still referred to
+  - Print the progress of the fallback for irreducible subgroups of
+    `GL(n,p)` not covered by irredsol only at `InfoGrpCon` level 4,
+    instead of always
+  - Fix the factor that `UpwardsExtensionsNoCentre` reports at
+    `InfoGrpCon` level 3
+  - Test `ConstructAllGroups` against the SmallGroups library for orders
+    up to 511
+  - Minor janitorial changes
 
 ## 2.7.0 (2026-08-14)
 
