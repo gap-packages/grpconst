@@ -52,27 +52,27 @@ end );
 BindGlobal( "AreConjugateGroups", function( M, G, H )
     local nat, g, iso, aut, a, h, C, i, r;
 
-    Print("    compute images \n");
+    Info( InfoGrpCon, 4, "    compute images" );
     nat := IsomorphismPermGroup( M );
     G := Image( nat, G );
     H := Image( nat, H );
     M := Image( nat, M );
 
-    Print("    check equality \n");
+    Info( InfoGrpCon, 4, "    check equality" );
     if G = H then return true; fi;
 
     g := GeneratorsOfGroup(G);
     iso := IsomorphismGroups( G, H );
     aut := AutomorphismGroup( G );
-    Print("    automorphism group has size ",Size(aut),"\n");
+    Info( InfoGrpCon, 4, "    automorphism group has size ", Size(aut) );
     for a in Elements(aut) do
-        Print("    try next automorphism \n");
+        Info( InfoGrpCon, 4, "    try next automorphism" );
         h := List( g, x -> Image( iso, Image(a, x) ) );
         C := M;
         r := ();
         i := 1;
         while i <= Length( g ) and not IsBool(r) do
-            Print("      ",i,"th generator \n");
+            Info( InfoGrpCon, 4, "      ", i, "th generator" );
             r := RepresentativeAction( C, g[i], h[i] );
             if not IsBool( r ) then
                 C := Centralizer( C, g[i] );
@@ -253,30 +253,4 @@ InstallGlobalFunction( IrreducibleGroups, function( n, p, size )
     else
         return fail;
     fi;
-end );
-
-#############################################################################
-##
-#F Test to check embeddings versus catalogue
-##
-BindGlobal( "TestIrred", function(limit, start)
-    local ppi, q, p, n, max, size, emb, cat;
-    ppi := Filtered([start..255], x -> IsPrimePowerInt(x) and not IsPrime(x));
-    for q in ppi do
-        p := Factors(q)[1];
-        n := Length( Factors(q) );
-        max := QuoInt( limit, q );
-        for size in [1..max] do
-            Print("start ", p, "^", n," and size ", size,"\n");
-            emb := IrreducibleGroupsByEmbeddings( n, p, size );
-            emb := List( emb, IdGroup );
-            Sort( emb );
-            cat := IrreducibleGroupsByCatalogue( n, p, size );
-            cat := List( cat, IdGroup );
-            Sort( cat );
-            if cat <> emb then
-                Error("hier\n");
-            fi;
-        od;
-    od;
 end );
