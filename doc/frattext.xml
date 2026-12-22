@@ -160,7 +160,7 @@ as a Frattini extension of a Frattini free group.
 <Description>
 Here the default input is a Frattini free group described by a code
 and the size <A>order</A> of the groups which shall be constructed.
-Alternatively, one can input a Frattini free group as pc group.
+Alternatively, one can input a Frattini free group as a pc group.
 Moreover, it is possible to give a list of codes or pc groups at
 once. The flag <A>uncoded</A> changes the output format to pc groups
 instead of codes as above.
